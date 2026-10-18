@@ -301,7 +301,7 @@ read_atlas <- function(version, type) {
   
   message("Reading: ", file)
   
-  readRDS(file)
+  ggseg.formats::assert_ggseg_atlas(readRDS(file))
 }
 
 
@@ -718,7 +718,7 @@ read_atlas <- function(version, type) {
   if (!file.exists(file))
     stop("Atlas not found: ", file)
 
-  readRDS(file)
+  ggseg.formats::assert_ggseg_atlas(readRDS(file))
 }
 
 

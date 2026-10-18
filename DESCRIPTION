@@ -1,6 +1,6 @@
 Package: ggsegAAL
 Title: Automated Anatomical Labeling Atlases for the ggseg Ecosystem
-Version: 3.0.0
+Version: 3.0.0.9000
 Authors@R: person("Hervé", "Lemaître", email = "herve.lemaitre@u-bordeaux.fr", role = c("aut", "cre"))
 Description: Provides cortical, subcortical and cerebellar representations of the AAL1, AAL2 and AAL3 Automated Anatomical Labeling atlases for the ggseg ecosystem. AAL1 contains 116 regions, AAL2 contains 120 regions, and the AAL3 representation contains 166 regions. Cortical atlases use the Colin27 surface, subcortical atlases include cortical anatomical context, and cerebellar atlases use the SUIT surface and flatmap.
 License: MIT + file LICENSE
@@ -9,6 +9,7 @@ Depends:
     R (>= 3.5)
 Suggests:
     ggseg,
+    ggseg.formats,
     ggplot2,
     knitr,
     rmarkdown,

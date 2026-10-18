@@ -142,3 +142,66 @@ test_that("historical accessors remain available", {
   expect_identical(aal2(), aal2_cortical())
 })
 
+
+
+test_that("every atlas component is a valid ggseg_atlas", {
+
+  atlases <- list(
+    aal1_cortical    = aal1_cortical(),
+    aal1_subcortical = aal1_subcortical(),
+    aal1_cerebellum  = aal1_cerebellum(),
+
+    aal2_cortical    = aal2_cortical(),
+    aal2_subcortical = aal2_subcortical(),
+    aal2_cerebellum  = aal2_cerebellum(),
+
+    aal3_cortical    = aal3_cortical(),
+    aal3_subcortical = aal3_subcortical(),
+    aal3_cerebellum  = aal3_cerebellum()
+  )
+
+  for (nm in names(atlases)) {
+
+    expect_true(
+      ggseg.formats::is_ggseg_atlas(atlases[[nm]]),
+      info = nm
+    )
+
+    expect_true(
+      all(
+        atlases[[nm]]$core$hemi %in%
+          c("left", "right", "midline", NA)
+      ),
+      info = nm
+    )
+  }
+})
+
+
+test_that("cerebellar vermis is on the midline", {
+
+  cerebella <- list(
+    aal1 = aal1_cerebellum(),
+    aal2 = aal2_cerebellum(),
+    aal3 = aal3_cerebellum()
+  )
+
+  for (nm in names(cerebella)) {
+
+    vermis <- subset(
+      cerebella[[nm]]$core,
+      grepl("^Vermis", region, ignore.case = TRUE)
+    )
+
+    expect_equal(
+      nrow(vermis),
+      8,
+      info = nm
+    )
+
+    expect_setequal(
+      vermis$hemi,
+      "midline"
+    )
+  }
+})
