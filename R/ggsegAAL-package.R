@@ -1,7 +1,7 @@
 #' ggsegAAL: Automated Anatomical Labeling atlases
 #'
 #' The ggsegAAL package provides AAL1, AAL2 and AAL3
-#' representations for the ggseg ecosystem.
+#' representations for the ggsegverse.
 #'
 #' The atlas family is divided into cortical, subcortical
 #' and cerebellar components.

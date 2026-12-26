@@ -7,7 +7,7 @@
 \title{ggsegAAL: Automated Anatomical Labeling atlases}
 \description{
 The ggsegAAL package provides AAL1, AAL2 and AAL3
-representations for the ggseg ecosystem.
+representations for the ggsegverse.
 }
 \details{
 The atlas family is divided into cortical, subcortical
