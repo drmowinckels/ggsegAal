@@ -38,6 +38,7 @@ The development repository is [lemaitreh/ggsegAal](https://github.com/lemaitreh/
 
 ```r
 library(ggsegAAL)
+library(ggseg.formats)
 ```
 
 ## Available atlases
