@@ -63,25 +63,10 @@ The following calls plot each component. The cortical atlases are projected onto
 #| eval: true
 library(ggsegAAL)
 library(ggseg)
-library(ggplot2)
 
-# Apply the original lookup-table colors using the atlas labels.
-# Keep the palette names unchanged (including lh_ and rh_ prefixes).
-plot_atlas_lut <- function(atlas) {
-  pal <- ggseg.formats::atlas_palette(atlas)
-  ggplot() +
-    ggseg::geom_brain(
-      atlas = atlas,
-      mapping = aes(fill = label),
-      show.legend = FALSE
-    ) +
-    scale_fill_manual(values = pal, guide = "none") +
-    theme_void() +
-    theme(legend.position = "none")
-}
 
 for (atlas in list(aal1_cortical(), aal1_subcortical(), aal1_cerebellum())) {
-  print(plot_atlas_lut(atlas))
+  print(plot(atlas))
 }
 ```
 
@@ -92,7 +77,7 @@ for (atlas in list(aal1_cortical(), aal1_subcortical(), aal1_cerebellum())) {
 #| fig-cap: "AAL2: cortical, subcortical, and cerebellar components."
 #| eval: true
 for (atlas in list(aal2_cortical(), aal2_subcortical(), aal2_cerebellum())) {
-  print(plot_atlas_lut(atlas))
+  print(plot(atlas))
 }
 ```
 
@@ -103,7 +88,7 @@ for (atlas in list(aal2_cortical(), aal2_subcortical(), aal2_cerebellum())) {
 #| fig-cap: "AAL3: cortical, subcortical, and cerebellar components."
 #| eval: true
 for (atlas in list(aal3_cortical(), aal3_subcortical(), aal3_cerebellum())) {
-  print(plot_atlas_lut(atlas))
+  print(plot(atlas))
 }
 ```
 
