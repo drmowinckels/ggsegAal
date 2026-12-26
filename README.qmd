@@ -62,8 +62,7 @@ The following calls plot each component. The cortical atlases are projected onto
 #| fig-cap: "AAL1: cortical, subcortical, and cerebellar components."
 #| eval: true
 library(ggsegAAL)
-library(ggseg)
-
+library(ggseg.formats)
 
 for (atlas in list(aal1_cortical(), aal1_subcortical(), aal1_cerebellum())) {
   print(plot(atlas))
