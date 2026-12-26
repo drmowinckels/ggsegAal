@@ -120,6 +120,20 @@ keep_covering_views <- function(atlas, start) {
   atlas_view_keep(atlas, keep)
 }
 
+# The colours ggsegAal shipped with (data-raw/palettes/, keyed on the
+# display name, so left and right share one colour).
+apply_shipped_palette <- function(atlas, name) {
+  pal <- read.csv(here::here("data-raw", "palettes", paste0(name, ".csv")))
+  core <- atlas_core(atlas)
+  colours <- pal$colour[match(core$display, pal$display)]
+  if (anyNA(colours)) {
+    cli::cli_abort(
+      "{name}: no shipped colour for {.val {core$label[is.na(colours)]}}."
+    )
+  }
+  set_atlas_palette(atlas, setNames(colours, core$label))
+}
+
 build_version <- function(name, spec) {
   cli::cli_h1(name)
   volume <- file.path(source_dir, spec$volume)
@@ -144,10 +158,14 @@ build_version <- function(name, spec) {
     atlas_simplify(keep = 0.7, pattern = context()) |>
     atlas_smooth(smoothness = 0.6, method = "chaikin", pattern = context()) |>
     keep_covering_views(c("axial_2", "coronal_2"))
-  list(
-    cor = cortical,
-    sub = subcortical,
-    cer = build_cerebellar(name, volume, lut)
+  lapply(
+    list(
+      cor = cortical,
+      sub = subcortical,
+      cer = build_cerebellar(name, volume, lut)
+    ),
+    apply_shipped_palette,
+    name = name
   )
 }
 
